@@ -1,15 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>Country Explorer</title>
     <script src="index.js" defer></script>
-</head>
-<body>
-    <h1 class="" id="heading">
-        Hello World!
+  </head>
+  <body class="bg-gray-700">
+    <h1 class="text-6xl font-bold text-center text-white my-6">
+      Country Explorer
     </h1>
-</body>
+    <div class="flex flex-wrap justify-center gap-4" id="countries-container">
+      <a href="#">
+        <div class="bg-gray-300 w-fit p-4 rounded-md">
+          <img
+            src="./pk.png"
+            width="200"
+            height="150"
+            alt="pakistan flag"
+            class="rounded-md mb-4"
+          />
+          <h1 class="text-xl font-bold">Pakistan</h1>
+          <div>
+            <p class="text-sm">Capital: Islamabad</p>
+            <p class="text-sm">Region: Asia</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </body>
 </html>
