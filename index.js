@@ -1,22 +1,68 @@
-const countriesContainer = document.getElementById("countries-container");
+const countriesContainer = document.getElementById("content");
 
+// let countries = [];
+let isLoading = true;
 
-let countries = [];
+const displayCountries = async () => {
+    // loading state
+    countriesContainer.classList = "h-screen w-full flex items-center justify-center -my-28";
+    countriesContainer.innerHTML = `<h1 class="text-xl font-semibold text-white" id="loading">Loading countries...</h1>`;
+    const loadingTag = document.getElementById("loading");
 
+  try {
+    loadingTag?.remove();
+    countriesContainer.classList = "flex flex-wrap justify-center gap-4";
+
+    const countries = await fetchCountries();
+    console.log(countries[0]);
+    countries.forEach((country) => {
+      countriesContainer.innerHTML += `
+              <a href="/" target="_blank">
+                <div class="bg-gray-300 w-fit h-fit p-4 rounded-md">
+                  <img
+                    src=${`https://flagcdn.com/w320/${country.cca2.toLowerCase()}.png`}
+                    width="200"
+                    height="150"
+                    alt="pakistan flag"
+                    class="w-[200px] h-[133px] rounded-md mb-4"
+                    loading="lazy"
+                  />
+                  <h1 class="text-md font-bold max-w-[200px] truncate" >${country.name.common}</h1>
+                  <div>
+                    <div class="max-w-[200px] truncate flex">
+                        <p class="text-sm font-bold">Capital:</p>
+                        <p class="text-sm"> ${country.capital}</p>
+                   </div>
+                     <div class="max-w-[200px] truncate flex">
+                        <p class="text-sm font-bold">Region:</p>
+                        <p class="text-sm"> ${country.region}</p>
+                   </div>
+                  </div>
+                </div>
+              </a>
+            `;
+    });
+  } catch (error) {
+    console.log(error);
+  }
+};
 
 const fetchCountries = async () => {
-    try {
-        const response = await fetch("https://cdn.jsdelivr.net/npm/world-countries@5.1.0/countries.json")
+  try {
+    const response = await fetch(
+      "https://cdn.jsdelivr.net/npm/world-countries@5.1.0/countries.json",
+    );
 
-        if (!response.ok) {
-            return console.log("error occured while fetching data")
-        }
-
-        const data = await response.json();
-        countries = data;
-    } catch (error) {
-        console.error(error)
+    if (!response.ok) {
+      return console.log("error occured while fetching data");
     }
-}
 
-fetchCountries();
+    const data = await response.json();
+    isLoading = false;
+    return data;
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+displayCountries();
