@@ -4,17 +4,18 @@ const countriesContainer = document.getElementById("content");
 let isLoading = true;
 
 const displayCountries = async () => {
-    // loading state
-    countriesContainer.classList = "h-screen w-full flex items-center justify-center -my-28";
-    countriesContainer.innerHTML = `<h1 class="text-xl font-semibold text-white" id="loading">Loading countries...</h1>`;
-    const loadingTag = document.getElementById("loading");
+  // loading state
+  renderStates("Loading countries...");
 
   try {
-    loadingTag?.remove();
-    countriesContainer.classList = "flex flex-wrap justify-center gap-4";
+      
+      const countries = await fetchCountries();
+      
+      // remove loading state
+      const loadingTag = document.getElementById("loading");
+      loadingTag?.remove();
+      countriesContainer.classList = "flex flex-wrap justify-center gap-4";
 
-    const countries = await fetchCountries();
-    console.log(countries[0]);
     countries.forEach((country) => {
       countriesContainer.innerHTML += `
               <a href="/" target="_blank">
@@ -43,6 +44,7 @@ const displayCountries = async () => {
             `;
     });
   } catch (error) {
+    renderStates("Error loading countries...")
     console.log(error);
   }
 };
@@ -63,6 +65,11 @@ const fetchCountries = async () => {
   } catch (error) {
     console.error(error);
   }
+};
+
+const renderStates = (message) => {
+  countriesContainer.classList = 'min-h-screen w-full flex items-center justify-center -my-28'
+  countriesContainer.innerHTML = `<h1 class="text-xl font-semibold text-white" id="loading">${message}</h1>`;
 };
 
 displayCountries();
