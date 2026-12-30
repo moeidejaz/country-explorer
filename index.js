@@ -40,6 +40,7 @@ const fetchCountries = async () => {
     }
 
     const data = await response.json();
+    console.log(data[174])
     isLoading = false;
     return data;
   } catch (error) {
@@ -55,7 +56,7 @@ const renderStates = (message) => {
 
 const renderCountryCard = (country) => {
   countriesContainer.innerHTML += `
-              <a href="/" target="_blank">
+              <a href=${'/country.html?cca2='+country.cca2} target="_blank">
                 <div class="bg-gray-300 w-fit h-fit p-4 rounded-md">
                   <img
                     src=${`https://flagcdn.com/w320/${country.cca2.toLowerCase()}.png`}
