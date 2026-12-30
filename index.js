@@ -1,8 +1,9 @@
 const countriesContainer = document.getElementById("content");
+const form = document.getElementById("country_search_form");
 const searchInput = document.getElementById("search_input");
 const searchButton = document.getElementById("search_button");
+const selectedRegion = document.getElementById("region");
 
-searchButton.addEventListener("click", ()=> console.log(searchInput.value))
 
 // let countries = [];
 let isLoading = true;
@@ -21,33 +22,7 @@ const displayCountries = async () => {
     loadingTag?.remove();
     countriesContainer.classList = "flex flex-wrap justify-center gap-4";
 
-    countries.forEach((country) => {
-      countriesContainer.innerHTML += `
-              <a href="/" target="_blank">
-                <div class="bg-gray-300 w-fit h-fit p-4 rounded-md">
-                  <img
-                    src=${`https://flagcdn.com/w320/${country.cca2.toLowerCase()}.png`}
-                    width="200"
-                    height="150"
-                    alt="${country.name.common} flag"
-                    class="w-[200px] h-[133px] rounded-md mb-4"
-                    loading="lazy"
-                  />
-                  <h1 class="text-md font-bold max-w-[200px] truncate" >${country.name.common}</h1>
-                  <div>
-                    <div class="max-w-[200px] truncate flex">
-                        <p class="text-sm font-bold">Capital:</p>
-                        <p class="text-sm"> ${country.capital}</p>
-                   </div>
-                     <div class="max-w-[200px] truncate flex">
-                        <p class="text-sm font-bold">Region:</p>
-                        <p class="text-sm"> ${country.region}</p>
-                   </div>
-                  </div>
-                </div>
-              </a>
-            `;
-    });
+    countries.forEach((country) => renderCountryCard(country));
   } catch (error) {
     renderStates("Error loading countries...");
     console.log(error);
@@ -77,5 +52,64 @@ const renderStates = (message) => {
     "min-h-screen w-full flex items-center justify-center -my-28";
   countriesContainer.innerHTML = `<h1 class="text-xl font-semibold text-white" id="loading">${message}</h1>`;
 };
+
+const renderCountryCard = (country) => {
+  countriesContainer.innerHTML += `
+              <a href="/" target="_blank">
+                <div class="bg-gray-300 w-fit h-fit p-4 rounded-md">
+                  <img
+                    src=${`https://flagcdn.com/w320/${country.cca2.toLowerCase()}.png`}
+                    width="200"
+                    height="150"
+                    alt="${country.name.common} flag"
+                    class="w-[200px] h-[133px] rounded-md mb-4"
+                    loading="lazy"
+                  />
+                  <h1 class="text-md font-bold max-w-[200px] truncate" >${country.name.common}</h1>
+                  <div>
+                    <div class="max-w-[200px] truncate flex">
+                        <p class="text-sm font-bold">Capital:</p>
+                        <p class="text-sm"> ${country.capital}</p>
+                   </div>
+                     <div class="max-w-[200px] truncate flex">
+                        <p class="text-sm font-bold">Region:</p>
+                        <p class="text-sm"> ${country.region}</p>
+                   </div>
+                  </div>
+                </div>
+              </a>
+            `;
+};
+
+const handleCountrySearch = () => {
+  countriesContainer.innerHTML = "";
+
+  const filteredData = countries.filter((country) =>
+    country.name.common
+      .toLowerCase()
+      .includes(searchInput.value.trim().toLowerCase()),
+  );
+
+  filteredData.forEach((country) => renderCountryCard(country));
+  form.reset();
+};
+
+const handleRegionChange = (region) => {
+  countriesContainer.innerHTML = "";
+
+  const filteredData = countries.filter((country) =>
+    country.region
+      .toLowerCase()
+      .includes(region.value.toLowerCase()),
+  );
+
+  filteredData.forEach((country) => renderCountryCard(country));
+};
+
+form.addEventListener("submit",(e)=> {
+  e.preventDefault();
+  handleCountrySearch()
+});
+selectedRegion.addEventListener("change", () => handleRegionChange(selectedRegion));
 
 displayCountries();

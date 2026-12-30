@@ -9,8 +9,13 @@
   </head>
   <body class="bg-gray-700">
     <div class="flex items-center justify-between p-4 mx-[60px] mb-5">
-      <h1 class="text-4xl font-bold text-white">Country Explorer</h1>
-      <div>
+      <h1
+        class="text-4xl font-bold text-white cursor-pointer"
+        onclick="location.reload()"
+      >
+        Country Explorer
+      </h1>
+      <div class="flex gap-2">
         <!-- <label for="region">Select region:</label> -->
 
         <select
@@ -18,7 +23,7 @@
           id="region"
           class="bg-gray-800 text-white border border-gray-600 rounded p-1 focus:outline-none"
         >
-          <option value="">Select a region</option>
+          <option value="" disabled selected hidden>Select a region</option>
           <option value="asia">Asia</option>
           <option value="africa">Africa</option>
           <option value="americas">Americas</option>
@@ -27,21 +32,22 @@
           <option value="antarctic">Antarctic</option>
         </select>
 
-        <input
-          type="text"
-          id="search_input"
-          name="country_name"
-          placeholder="Enter country name"
-          required
-          class="bg-gray-800 text-white placeholder:text-gray-500 border border-gray-600 rounded p-1 focus:outline-none"
-        />
-
-        <button
-          id="search_button"
-          class="bg-blue-500 hover:bg-blue-700 text-white font-bold px-2 rounded"
-        >
-          Search
-        </button>
+        <form id="country_search_form">
+          <input
+            type="text"
+            id="search_input"
+            name="country_name"
+            placeholder="Enter country name"
+            class="bg-gray-800 text-white placeholder:text-gray-500 border border-gray-600 rounded p-1 focus:outline-none"
+          />
+          <button
+            type="submit"
+            id="search_button"
+            class="bg-blue-500 hover:bg-blue-700 text-white font-bold px-2 py-[2px] rounded"
+          >
+            Search
+          </button>
+        </form>
       </div>
     </div>
     <div id="content"></div>
